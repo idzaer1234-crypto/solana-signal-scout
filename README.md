@@ -1,53 +1,80 @@
+[Reading 82 lines from start (total: 82 lines, 0 remaining)]
+
 # Solana Signal Scout
 
-A read-only research terminal combining CoinGecko market data with live Solana Mainnet supply and network metrics.
+A read-only Solana research dashboard that combines live CoinGecko market data with direct Solana Mainnet verification.
 
 ## Live demo
-The hosted demo URL will be added after deployment verification.
 
-## Features
-- CoinGecko top-30 market snapshot with an experimental, transparent Scout Score.
-- Live SOL total/circulating supply, epoch and slot from Solana Mainnet RPC.
-- Direct SPL token supply verification by mint address.
-- Responsive browser interface with asset filtering and manual refresh.
-- No wallet connection, transaction signing, deposits or trading.
+https://solana-signal-scout.vercel.app
 
-## Architecture
-- Frontend: plain HTML, CSS and browser JavaScript in public/.
-- Local development server: Node.js native HTTP server in dev-server.cjs.
-- Hosted API: Vercel serverless functions in api/.
-- Market data: CoinGecko API; on-chain data: Solana Mainnet JSON-RPC.
-- No third-party runtime packages are required.
+## What it does
+
+- Shows a live top-30 market snapshot from CoinGecko.
+- Calculates a transparent experimental Scout Score from 24-hour price change, volume-to-market-cap ratio and market-cap rank.
+- Reads SOL total/circulating supply, epoch, slot and block height from Solana Mainnet JSON-RPC.
+- Verifies an SPL token mint's supply directly against Solana Mainnet.
+- Supports filtering and manual refresh.
+- Read-only: no wallet connection, signing, deposits or trading.
+
+## How CoinGecko API is used
+
+The server-side `/api/markets` endpoint requests the CoinGecko markets API for the top 30 assets by market capitalization, including USD price, market cap, 24-hour volume and 24-hour price change. The server computes the volume-to-market-cap ratio and the experimental Scout Score. The API key is stored as a sensitive Production environment variable on Vercel and is never sent to the browser.
+
+**Attribution:** Market data is provided by CoinGecko API. The live dashboard labels the market-data source in its interface.
+
+## How Solana is used
+
+The app makes read-only JSON-RPC requests to Solana Mainnet:
+- `getSupply` for total and circulating SOL supply.
+- `getEpochInfo` and `getBlockHeight` for network context.
+- `getTokenSupply` for direct SPL mint supply verification.
+
+No transaction is created or signed and no wallet is required.
+
+## What was built during the hackathon (1–15 Dec 2026)
+
+This project was implemented for the Long Tail build window starting 1 December 2026. Work in this window includes the CoinGecko-powered market dashboard and scoring heuristic, Solana Mainnet supply/network verification, SPL mint verification, responsive UI, Vercel serverless API routes, deployment configuration, and security hardening for the server-side API key.
 
 ## Run locally in Termux
+
 Requirements: Node.js 18+.
 
-    cd ~/projects/solana-signal-scout
-    cp .env.example .env
-    # Put your own CoinGecko Pro API key in .env; never commit or share it.
-    chmod 600 .env
-    node dev-server.cjs
+```sh
+cd ~/projects/solana-signal-scout
+cp .env.example .env
+# Add your own CoinGecko Pro API key to .env. Never commit or share it.
+chmod 600 .env
+node dev-server.cjs
+``
 
 Open http://localhost:3000 on the same device.
 
 ## Deploy
-The repository includes Vercel-compatible serverless endpoints under api/ and a vercel.json configuration. Set COINGECKO_API_KEY as an encrypted environment variable in the hosting project before relying on market data. SOLANA_RPC_URL is optional and defaults to the public Solana Mainnet RPC.
+
+The repository includes Vercel-compatible serverless endpoints under `api/` and a `vercel.json` configuration. Set `COINGECKO_API_KEY` as a sensitive Production environment variable. `SOLANA_RPC_URL` is optional and defaults to the public Solana Mainnet RPC.
 
 ## API routes
-- GET /api/health
-- GET /api/markets
-- GET /api/solana/network
-- GET /api/solana/token?mint=MINT_ADDRESS
 
-## Scout Score
-The 0–100 score is an experimental heuristic using 24-hour price change, volume-to-market-cap ratio and market-cap rank. It is not predictive and is not investment advice.
+- `GET /api/health`
+- `GET /api/markets`
+- `GET /api/solana/network`
+- `GET /api/solana/token?mint=MINT_ADDRESS`
 
-## Security and limitations
-- The CoinGecko key is read only by the server and sent upstream in the x-cg-pro-api-key header. It is never included in browser code or API responses.
-- .env and .env.* are excluded by .gitignore; .env.example contains placeholders only.
-- All blockchain operations are read-only. The app cannot connect wallets, sign transactions, deposit funds or trade.
-- Market data availability depends on the CoinGecko API plan and rate limits; on-chain data depends on RPC availability.
+## Scout Score and limitations
+
+The 0–100 score is an experimental heuristic using 24-hour price change, volume-to-market-cap ratio and market-cap rank. It is not predictive and is not investment advice. Market data availability depends on the CoinGecko API plan and rate limits; on-chain data depends on RPC availability.
+
+## Security
+
+- The CoinGecko key is read only by the server and sent upstream in the `x-cg-pro-api-key` header.
+- `.env` and `.env.*` are excluded by `.gitignore`; `.env.example` contains placeholders only.
+- All blockchain operations are read-only.
+- Never commit real API keys or credentials.
 
 ## Data sources
+
 - CoinGecko API: https://docs.coingecko.com/
-- Solana JSON RPC: https://solana.com/docs/rpc
+- Solana JSON-RPC: https://solana.com/docs/rpc
+
+[executed on device: localhost (7e44a40f-dab2-4a7c-a368-8421129a4b6c)]
