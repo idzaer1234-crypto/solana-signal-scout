@@ -14,7 +14,7 @@ The hosted demo URL will be added after deployment verification.
 
 ## Architecture
 - Frontend: plain HTML, CSS and browser JavaScript in public/.
-- Local development server: Node.js native HTTP server in server.js.
+- Local development server: Node.js native HTTP server in local-server.js.
 - Hosted API: Vercel serverless functions in api/.
 - Market data: CoinGecko API; on-chain data: Solana Mainnet JSON-RPC.
 - No third-party runtime packages are required.
@@ -26,7 +26,7 @@ Requirements: Node.js 18+.
     cp .env.example .env
     # Put your own CoinGecko Pro API key in .env; never commit or share it.
     chmod 600 .env
-    node server.js
+    node local-server.js
 
 Open http://localhost:3000 on the same device.
 
