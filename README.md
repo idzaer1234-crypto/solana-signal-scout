@@ -1,5 +1,3 @@
-[Reading 82 lines from start (total: 82 lines, 0 remaining)]
-
 # Solana Signal Scout
 
 A read-only Solana research dashboard that combines live CoinGecko market data with direct Solana Mainnet verification.
@@ -7,6 +5,10 @@ A read-only Solana research dashboard that combines live CoinGecko market data w
 ## Live demo
 
 https://solana-signal-scout.vercel.app
+
+## Long Tail build story
+
+Read the published article: https://solana-signal-scout.vercel.app/long-tail-build-story.html
 
 ## What it does
 
@@ -27,7 +29,7 @@ The server-side `/api/markets` endpoint requests the CoinGecko markets API for t
 
 The app makes read-only JSON-RPC requests to Solana Mainnet:
 - `getSupply` for total and circulating SOL supply.
-- `getEpochInfo` and `getBlockHeight` for network context.
+- `getEpochInfo` for epoch, slot and block-height context.
 - `getTokenSupply` for direct SPL mint supply verification.
 
 No transaction is created or signed and no wallet is required.
@@ -46,7 +48,7 @@ cp .env.example .env
 # Add your own CoinGecko Pro API key to .env. Never commit or share it.
 chmod 600 .env
 node dev-server.cjs
-``
+```
 
 Open http://localhost:3000 on the same device.
 
@@ -63,7 +65,7 @@ The repository includes Vercel-compatible serverless endpoints under `api/` and 
 
 ## Scout Score and limitations
 
-The 0–100 score is an experimental heuristic using 24-hour price change, volume-to-market-cap ratio and market-cap rank. It is not predictive and is not investment advice. Market data availability depends on the CoinGecko API plan and rate limits; on-chain data depends on RPC availability.
+The 0–100 score is an experimental heuristic using 24-hour price change, volume-to-market-cap ratio and market-cap rank. It is not predictive and is not investment advice. The current market view covers the top 30 assets by market capitalization; it is not yet a comprehensive long-tail token discovery engine. Market data availability depends on the CoinGecko API plan and rate limits; on-chain data depends on RPC availability.
 
 ## Security
 
@@ -76,5 +78,3 @@ The 0–100 score is an experimental heuristic using 24-hour price change, volum
 
 - CoinGecko API: https://docs.coingecko.com/
 - Solana JSON-RPC: https://solana.com/docs/rpc
-
-[executed on device: localhost (7e44a40f-dab2-4a7c-a368-8421129a4b6c)]
