@@ -2,7 +2,7 @@
 
 ## What changed
 
-This branch adds a server-side discovery endpoint at `GET /api/discover?q=TOKEN_OR_PROJECT_NAME`.
+This branch adds a server-side discovery endpoint at `GET /api/discover?q=TOKEN_OR_PROJECT_NAME` and a browser search section below the existing Top 30 market table.
 
 The endpoint:
 1. Validates the query (2–80 characters).
@@ -33,7 +33,7 @@ Expected behavior:
 - The endpoint returns at most 15 CoinGecko matches; it is not a complete index of every Solana token or every long-tail asset.
 - CoinGecko market metadata is not proof that a token is safe, legitimate, or deployed on Solana.
 - The existing Scout Score remains an experimental sorting heuristic, not a predictive signal or investment recommendation.
-- This branch has not yet been deployed or verified against the live Vercel app. The UI integration, live API test, screenshots, user feedback, and any event submission remain outstanding.
+- The GitHub PR's Vercel integration reported a preview deployment as Ready, but direct runtime verification of the preview and CoinGecko credential availability has not yet been completed. Screenshots, peer feedback, and any event submission remain outstanding.
 
 ## Prior work disclosure
 
