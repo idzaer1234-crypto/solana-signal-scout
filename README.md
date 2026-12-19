@@ -17,6 +17,7 @@ Read the published article: https://solana-signal-scout.vercel.app/long-tail-bui
 - Reads SOL total/circulating supply, epoch, slot and block height from Solana Mainnet JSON-RPC.
 - Verifies an SPL token mint's supply directly against Solana Mainnet.
 - Supports filtering and manual refresh.
+- Searches CoinGecko beyond the top-30 list through `/api/discover`, with up to 15 matching market-data results.
 - Read-only: no wallet connection, signing, deposits or trading.
 
 ## How CoinGecko API is used
@@ -60,6 +61,7 @@ The repository includes Vercel-compatible serverless endpoints under `api/` and 
 
 - `GET /api/health`
 - `GET /api/markets`
+- `GET /api/discover?q=TOKEN_OR_PROJECT_NAME`
 - `GET /api/solana/network`
 - `GET /api/solana/token?mint=MINT_ADDRESS`
 
